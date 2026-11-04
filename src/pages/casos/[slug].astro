@@ -65,6 +65,15 @@ const columns = p.architecture
     </header>
 
     {
+      p.promo && (
+        <figure class:list={['promo', { vertical: p.promo.vertical }]}>
+          <video src={p.promo.src} poster={p.promo.poster} controls playsinline preload="metadata" aria-label={p.promo.caption}></video>
+          <figcaption>{p.promo.caption}</figcaption>
+        </figure>
+      )
+    }
+
+    {
       p.shots && (
         <Showcase>
           <Stage backdrop={p.shots[0].src} still>
@@ -101,18 +110,6 @@ const columns = p.architecture
             </Stage>
           )}
         </Showcase>
-      )
-    }
-
-    {
-      p.promo && (
-        <section class="block">
-          <h2 class="label">Presentación</h2>
-          <figure class:list={['promo', { vertical: p.promo.vertical }]}>
-            <video src={p.promo.src} poster={p.promo.poster} controls playsinline preload="none" aria-label={p.promo.caption}></video>
-            <figcaption>{p.promo.caption}</figcaption>
-          </figure>
-        </section>
       )
     }
 
@@ -298,7 +295,7 @@ const columns = p.architecture
   .promo {
     display: grid;
     gap: 12px;
-    justify-items: start;
+    justify-items: center;
     min-width: 0;
   }
   .promo video {
@@ -312,7 +309,7 @@ const columns = p.architecture
       0 40px 80px -40px rgb(0 0 0 / 0.9);
   }
   .promo.vertical video {
-    width: min(100%, 340px);
+    width: min(100%, 380px);
     aspect-ratio: 9 / 16;
   }
   .promo figcaption {

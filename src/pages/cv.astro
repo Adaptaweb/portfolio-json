@@ -28,7 +28,7 @@ const cvProjects = [
   {
     name: 'Otros proyectos propios',
     type: `${personal.length} proyectos`,
-    text: personal.map((p) => `${p.name} (${p.keywords.slice(0, 2).join(', ')})`).join(' · '),
+    text: personal.map((p) => `${p.name} (${p.keywords[0]})`).join(' · '),
     keywords: [] as string[],
   },
 ]
