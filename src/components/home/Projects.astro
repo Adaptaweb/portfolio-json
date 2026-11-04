@@ -67,7 +67,7 @@ const clipsOf = (p: (typeof projects)[number]) => {
               <>
                 <img class="blur" src={shotOf(p.thumb).img} data-base={p.thumb.base} alt="" loading="lazy" decoding="async" />
                 {p.thumb.frame !== 'browser' ? (
-                  <div class:list={['phone', { story: p.thumb.frame === 'story' }]}>
+                  <div class="phone">
                     <img class="cap" src={shotOf(p.thumb).img} data-base={p.thumb.base} alt={p.thumb.alt} loading="lazy" decoding="async" />
                     {shotOf(p.thumb).video && <video class="hover-video" src={shotOf(p.thumb).video} data-base={p.thumb.base} data-phase="claro" data-clips={clipsOf(p)} muted loop={!clipsOf(p)} playsinline preload="none" aria-hidden="true" />}
                   </div>
@@ -353,28 +353,6 @@ const clipsOf = (p: (typeof projects)[number]) => {
     inset: 7px;
     width: calc(100% - 14px);
     height: calc(100% - 14px);
-  }
-  /* Vertical promo video (it already shows its own phones): a rounded 9:16 card, no bezel. */
-  .phone.story {
-    top: 26px;
-    width: 176px;
-    height: 313px;
-    margin-left: -88px;
-    padding: 0;
-    border-radius: 20px;
-    background: #f6f5f1;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.14),
-      0 30px 60px -20px rgb(0 0 0 / 0.8);
-  }
-  .story img,
-  .story video {
-    border-radius: 20px;
-  }
-  .phone.story .hover-video {
-    inset: 0;
-    width: 100%;
-    height: 100%;
   }
   .beta-open {
     padding: 0;

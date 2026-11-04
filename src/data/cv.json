@@ -486,7 +486,12 @@
         "frame": "phone",
         "alt": "Kuentas Klaras: transacciones del mes"
       },
-      "urlLabel": "Abrir app"
+      "urlLabel": "Abrir app",
+      "promo": {
+        "src": "/media/gastos/presentacion.mp4",
+        "poster": "/media/gastos/presentacion.webp",
+        "caption": "Video de presentación de Kuentas Klaras"
+      }
     },
     {
       "slug": "ideas-blueprint",
@@ -551,10 +556,9 @@
         "Firebase"
       ],
       "thumb": {
-        "src": "/media/famidoc/presentacion.webp",
-        "video": "/media/famidoc/presentacion.mp4",
-        "frame": "story",
-        "alt": "Famidoc: video de presentación de la app"
+        "base": "/media/famidoc/revisar",
+        "frame": "phone",
+        "alt": "Famidoc: inicio con documentos por revisar y próximos vencimientos"
       },
       "beta": {
         "label": "Probar la beta",
@@ -574,6 +578,38 @@
             "text": "Instálala desde Play Store y déjala instalada 14 días. Ábrela de vez en cuando."
           }
         ]
+      },
+      "media": [
+        {
+          "src": "/media/famidoc/revisar",
+          "title": "Revisar",
+          "caption": "Revisión rápida: la app propone de quién es y qué tipo de documento es (datos ficticios)",
+          "device": "phone"
+        },
+        {
+          "src": "/media/famidoc/buscar",
+          "title": "Buscar",
+          "caption": "Búsqueda en el texto de todos los documentos (datos ficticios)",
+          "device": "phone"
+        },
+        {
+          "src": "/media/famidoc/familia",
+          "title": "Familia",
+          "caption": "Ficha de cada integrante y tarjeta de emergencia para el médico (datos ficticios)",
+          "device": "phone"
+        },
+        {
+          "src": "/media/famidoc/avisos",
+          "title": "Avisos",
+          "caption": "Vencimientos de la familia, ordenados por fecha (datos ficticios)",
+          "device": "phone"
+        }
+      ],
+      "promo": {
+        "src": "/media/famidoc/presentacion.mp4",
+        "poster": "/media/famidoc/presentacion.webp",
+        "caption": "Video de presentación de Famidoc",
+        "vertical": true
       }
     },
     {
@@ -667,7 +703,7 @@
         },
         {
           "title": "Mascota de escritorio",
-          "text": "Un personaje 3D sobre el escritorio que lee los avisos en voz alta y cambia de ánimo según el estado de los proyectos."
+          "text": "El panel puede reducirse a un personaje 3D sobre el escritorio que muestra los proyectos al pasar el mouse, lee los avisos en voz alta y cambia de ánimo según su estado."
         }
       ],
       "shots": [
@@ -675,6 +711,11 @@
           "src": "/media/panel/proyectos",
           "caption": "Proyectos locales: puertos, web pública, git y recursos",
           "title": "Proyectos"
+        },
+        {
+          "src": "/media/panel/mascota",
+          "caption": "Modo mascota: el panel se reduce a un personaje sobre el escritorio con la lista de proyectos (modelo 3D de Gengar por nguyenlouis32, CC BY 4.0)",
+          "title": "Modo mascota"
         },
         {
           "src": "/media/panel/monitor",

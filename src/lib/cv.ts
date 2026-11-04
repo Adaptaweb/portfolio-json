@@ -1,6 +1,6 @@
 import cv from '@cv'
 
-export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media' | 'url' | 'urlLabel' | 'thumb' | 'highlights' | 'shortName' | 'uxDetails' | 'shots' | 'beta'> & {
+export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media' | 'url' | 'urlLabel' | 'thumb' | 'highlights' | 'shortName' | 'uxDetails' | 'shots' | 'beta' | 'promo'> & {
   endDate?: string
   /** Name for tight spots (browser bar of the demo, command palette). */
   shortName?: string
@@ -13,9 +13,11 @@ export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media
   urlLabel?: string
   /**
    * Card capture: a fixed `src` (+ optional hover `video`), or a demo clip `base` with -claro/-oscuro versions.
-   * `still`: the base only has -claro/-oscuro screenshots, no clip. `story` frame: a vertical promo video without bezel.
+   * `still`: the base only has -claro/-oscuro screenshots, no clip.
    */
-  thumb?: { src?: string; base?: string; still?: boolean; frame: 'phone' | 'browser' | 'story'; alt: string; domain?: string; video?: string; wide?: boolean }
+  thumb?: { src?: string; base?: string; still?: boolean; frame: 'phone' | 'browser'; alt: string; domain?: string; video?: string; wide?: boolean }
+  /** Launch video (with sound) shown on the case page: `src` is the .mp4, `poster` its cover. */
+  promo?: { src: string; poster: string; caption: string; vertical?: boolean }
   media?: { src: string; caption: string; title?: string; device?: 'phone' | 'tablet' }[]
   /** Screenshots for the case page, each a base with -claro/-oscuro .webp versions (no recording). */
   shots?: { src: string; caption: string; title?: string }[]
