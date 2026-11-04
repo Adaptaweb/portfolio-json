@@ -65,6 +65,16 @@ const columns = p.architecture
     </header>
 
     {
+      p.shots && (
+        <Showcase>
+          <Stage backdrop={p.shots[0].src} still>
+            <WebPlaylist clips={p.shots} app={p.shortName ?? p.name} still />
+          </Stage>
+        </Showcase>
+      )
+    }
+
+    {
       (screens.length > 0 || devices.length > 0) && (
         <Showcase>
           {screens.length > 0 && (

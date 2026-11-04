@@ -5,17 +5,19 @@
 // `backdrop` is the clip base the stage starts with.
 interface Props {
   backdrop: string
+  /** Screenshots only: the backdrop shows the -claro/-oscuro .webp as a still poster, with no clip to load. */
+  still?: boolean
   class?: string
 }
 
-const { backdrop, class: className } = Astro.props
+const { backdrop, still, class: className } = Astro.props
 ---
 
 <div class:list={['stage', className]} data-stage>
   <video
     class="backdrop"
     data-stage-backdrop
-    src={`${backdrop}-claro.mp4`}
+    src={still ? undefined : `${backdrop}-claro.mp4`}
     poster={`${backdrop}-claro.webp`}
     muted
     loop

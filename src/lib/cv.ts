@@ -1,6 +1,6 @@
 import cv from '@cv'
 
-export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media' | 'url' | 'urlLabel' | 'thumb' | 'highlights' | 'shortName' | 'uxDetails'> & {
+export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media' | 'url' | 'urlLabel' | 'thumb' | 'highlights' | 'shortName' | 'uxDetails' | 'shots' | 'beta'> & {
   endDate?: string
   /** Name for tight spots (browser bar of the demo, command palette). */
   shortName?: string
@@ -11,9 +11,16 @@ export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media
   uxDetails?: { title: string; text: string }[]
   url?: string
   urlLabel?: string
-  /** Card capture: a fixed `src` (+ optional hover `video`), or a demo clip `base` with -claro/-oscuro versions. */
-  thumb?: { src?: string; base?: string; frame: 'phone' | 'browser'; alt: string; domain?: string; video?: string; wide?: boolean }
+  /**
+   * Card capture: a fixed `src` (+ optional hover `video`), or a demo clip `base` with -claro/-oscuro versions.
+   * `still`: the base only has -claro/-oscuro screenshots, no clip. `story` frame: a vertical promo video without bezel.
+   */
+  thumb?: { src?: string; base?: string; still?: boolean; frame: 'phone' | 'browser' | 'story'; alt: string; domain?: string; video?: string; wide?: boolean }
   media?: { src: string; caption: string; title?: string; device?: 'phone' | 'tablet' }[]
+  /** Screenshots for the case page, each a base with -claro/-oscuro .webp versions (no recording). */
+  shots?: { src: string; caption: string; title?: string }[]
+  /** Closed testing: steps to join, shown in a dialog from the card's Google Play button. */
+  beta?: { label: string; intro: string; steps: { text: string; url?: string; cta?: string }[] }
   problem?: string
   context?: string[]
   decisions?: { title: string; text: string }[]
@@ -49,7 +56,7 @@ export function yearOf(date?: string) {
 export const profile = (network: string) => basics.profiles.find((p) => p.network === network)
 
 /** Projects with more to show than their card (write-up, demo clips or a known role) get a /casos page. */
-export const hasDetailPage = (p: Project) => Boolean(p.problem || p.media || p.entity === 'Workmate')
+export const hasDetailPage = (p: Project) => Boolean(p.problem || p.media || p.shots || p.entity === 'Workmate')
 
 export const PDF_PATH = '/cv-alejandro-tamayo.pdf'
 export const PDF_ATS_PATH = '/cv-alejandro-tamayo-ats.pdf'

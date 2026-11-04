@@ -16,8 +16,9 @@ const logosOf = (p: (typeof projects)[number]) => p.keywords.map(stackIcon).filt
 // Captures with a clip base start in light and follow the featured demo's theme (see the script below).
 const shotOf = (t: NonNullable<(typeof projects)[number]['thumb']>) => ({
   img: t.base ? clipUrl(t.base, 'claro', 'webp') : t.src!,
-  video: t.base ? clipUrl(t.base, 'claro') : t.video,
+  video: t.base && !t.still ? clipUrl(t.base, 'claro') : t.video,
 })
+const detailLabel = (p: (typeof projects)[number]) => (p.media ? 'Ver demo' : p.shots ? 'Ver capturas' : 'Ver detalle')
 // Projects with several demo clips for the card's frame play all of them in sequence on hover (looping back to the first).
 const clipsOf = (p: (typeof projects)[number]) => {
   const device = p.thumb?.frame === 'phone' ? 'phone' : undefined
@@ -65,8 +66,8 @@ const clipsOf = (p: (typeof projects)[number]) => {
             {p.thumb ? (
               <>
                 <img class="blur" src={shotOf(p.thumb).img} data-base={p.thumb.base} alt="" loading="lazy" decoding="async" />
-                {p.thumb.frame === 'phone' ? (
-                  <div class="phone">
+                {p.thumb.frame !== 'browser' ? (
+                  <div class:list={['phone', { story: p.thumb.frame === 'story' }]}>
                     <img class="cap" src={shotOf(p.thumb).img} data-base={p.thumb.base} alt={p.thumb.alt} loading="lazy" decoding="async" />
                     {shotOf(p.thumb).video && <video class="hover-video" src={shotOf(p.thumb).video} data-base={p.thumb.base} data-phase="claro" data-clips={clipsOf(p)} muted loop={!clipsOf(p)} playsinline preload="none" aria-hidden="true" />}
                   </div>
@@ -105,12 +106,17 @@ const clipsOf = (p: (typeof projects)[number]) => {
             <h3 style={`view-transition-name: case-${p.slug}`}>{p.name}</h3>
             <p class="text">{p.summary ?? p.description}</p>
             <p class="mono">{p.keywords.join(' · ')}</p>
-            {(hasDetailPage(p) || p.url) && (
+            {(hasDetailPage(p) || p.url || p.beta) && (
               <div class="links">
                 {hasDetailPage(p) && (
                   <a class="more detail" href={`/casos/${p.slug}`}>
-                    {p.media ? 'Ver demo' : 'Ver detalle'} <Icon name="arrow" size={16} />
+                    {detailLabel(p)} <Icon name="arrow" size={16} />
                   </a>
+                )}
+                {p.beta && (
+                  <button class="more ext beta-open" type="button" data-beta={`beta-${p.slug}`} aria-haspopup="dialog">
+                    <Icon name="google-play" size={16} /> {p.beta.label}
+                  </button>
                 )}
                 {p.url && (
                   <a class="more ext" href={p.url} target="_blank" rel="noopener">
@@ -124,6 +130,35 @@ const clipsOf = (p: (typeof projects)[number]) => {
       ))
     }
   </ul>
+
+  {
+    others
+      .filter((p) => p.beta)
+      .map((p) => (
+        <dialog class="beta card" id={`beta-${p.slug}`} aria-labelledby={`beta-${p.slug}-t`}>
+          <form method="dialog" class="beta-close">
+            <button type="submit" aria-label="Cerrar">
+              <Icon name="x" size={18} />
+            </button>
+          </form>
+          <p class="kind">{p.name} · Prueba cerrada</p>
+          <h3 id={`beta-${p.slug}-t`}>{p.beta!.label}</h3>
+          <p class="text">{p.beta!.intro}</p>
+          <ol>
+            {p.beta!.steps.map((s) => (
+              <li>
+                <p>{s.text}</p>
+                {s.url && (
+                  <a class="btn" href={s.url} target="_blank" rel="noopener">
+                    {s.cta} <Icon name="arrow-up-right" size={16} />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </dialog>
+      ))
+  }
 </section>
 
 <style>
@@ -319,6 +354,89 @@ const clipsOf = (p: (typeof projects)[number]) => {
     width: calc(100% - 14px);
     height: calc(100% - 14px);
   }
+  /* Vertical promo video (it already shows its own phones): a rounded 9:16 card, no bezel. */
+  .phone.story {
+    top: 26px;
+    width: 176px;
+    height: 313px;
+    margin-left: -88px;
+    padding: 0;
+    border-radius: 20px;
+    background: #f6f5f1;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 30px 60px -20px rgb(0 0 0 / 0.8);
+  }
+  .story img,
+  .story video {
+    border-radius: 20px;
+  }
+  .phone.story .hover-video {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .beta-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .beta {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(100% - 32px, 480px);
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 28px;
+    color: var(--ink);
+  }
+  .beta::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(6px);
+  }
+  .beta h3 {
+    margin: 4px 0 8px;
+  }
+  .beta ol {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+    padding-left: 22px;
+  }
+  .beta li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .beta li p {
+    color: var(--soft);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .beta li .btn {
+    margin-top: 8px;
+  }
+  .beta-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  .beta-close button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .beta-close button:hover {
+    color: var(--ink);
+  }
   .hover-video.playing {
     opacity: 1;
   }
@@ -479,6 +597,14 @@ const clipsOf = (p: (typeof projects)[number]) => {
   import { changeClip, clipUrl, loadClip, switchPhase, type Phase } from '@/lib/theme-video'
 
   const cards = [...document.querySelectorAll<HTMLElement>('.projects .grid > li')]
+
+  // Closed-beta instructions open in a dialog; a click on the backdrop closes it.
+  document.querySelectorAll<HTMLButtonElement>('[data-beta]').forEach((b) => {
+    const dialog = document.getElementById(b.dataset.beta!) as HTMLDialogElement | null
+    if (!dialog) return
+    b.addEventListener('click', () => dialog.showModal())
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close())
+  })
 
   // Cards with a recorded demo play it only while hovered; the rest keep their screenshot.
   for (const card of cards) {

@@ -536,6 +536,47 @@
       }
     },
     {
+      "slug": "famidoc",
+      "name": "Famidoc",
+      "type": "App Flutter",
+      "entity": "Proyecto propio",
+      "startDate": "2026-10",
+      "description": "Documentos de la familia, ordenados y seguros: compártele un PDF o una foto y la app lo cifra, lee su texto en el teléfono y propone de quién es, de qué tipo y cuándo vence. Sin cuentas ni publicidad.",
+      "summary": "Comparte un documento y se ordena solo: OCR en el teléfono, clasificación por RUT o nombre, avisos de vencimiento y tarjeta de emergencia, todo cifrado. En prueba cerrada en Google Play.",
+      "keywords": [
+        "Flutter",
+        "Riverpod",
+        "drift",
+        "ML Kit",
+        "Firebase"
+      ],
+      "thumb": {
+        "src": "/media/famidoc/presentacion.webp",
+        "video": "/media/famidoc/presentacion.mp4",
+        "frame": "story",
+        "alt": "Famidoc: video de presentación de la app"
+      },
+      "beta": {
+        "label": "Probar la beta",
+        "intro": "Famidoc está en prueba cerrada en Google Play. Para instalarla:",
+        "steps": [
+          {
+            "text": "Únete al grupo de verificadores con tu cuenta de Gmail.",
+            "url": "https://groups.google.com/g/famidoc-testers",
+            "cta": "Unirme al grupo"
+          },
+          {
+            "text": "Con la misma cuenta, abre la ficha de la app y toca «Convertirse en verificador».",
+            "url": "https://play.google.com/store/apps/details?id=cl.famidoc.app",
+            "cta": "Abrir en Google Play"
+          },
+          {
+            "text": "Instálala desde Play Store y déjala instalada 14 días. Ábrela de vez en cuando."
+          }
+        ]
+      }
+    },
+    {
       "slug": "adaptaweb",
       "name": "AdaptaWeb",
       "type": "Sitio web",
@@ -579,6 +620,132 @@
         "domain": "tareas.adaptaweb.cl",
         "alt": "Bank Craft: misiones del día"
       }
+    },
+    {
+      "slug": "panel-proyectos",
+      "name": "Panel de Proyectos",
+      "type": "App de escritorio",
+      "entity": "Proyecto propio · uso personal",
+      "startDate": "2026-10",
+      "description": "Mi centro de mando en Windows: levanta y detiene cada proyecto local revisando antes que sus puertos estén libres, vigila sus webs públicas y el hardware del PC, y una mascota 3D avisa de correos, reuniones, caídas y alarmas.",
+      "summary": "App de escritorio para uso personal: proyectos locales con sus puertos y webs, monitor de hardware y procesos, notas y alarmas por voz, y control de la casa con Home Assistant.",
+      "keywords": [
+        "Python",
+        "pywebview",
+        "JavaScript",
+        "Three.js",
+        "Home Assistant"
+      ],
+      "thumb": {
+        "base": "/media/panel/proyectos",
+        "still": true,
+        "frame": "browser",
+        "domain": "Panel de Proyectos",
+        "alt": "Panel de Proyectos: proyectos locales con su estado, puertos y web pública",
+        "wide": true
+      },
+      "highlights": [
+        {
+          "title": "Proyectos locales",
+          "text": "Cada proyecto con sus puertos, contenedores Docker, rama de git y recursos; antes de levantarlo revisa que ningún puerto esté tomado y ofrece liberarlo."
+        },
+        {
+          "title": "Webs públicas",
+          "text": "Comprueba cada dominio, mide la respuesta, guarda disponibilidad de 24 h y 7 días, y avisa si una web cae o un certificado está por vencer."
+        },
+        {
+          "title": "Monitor del PC",
+          "text": "Uso y temperatura de CPU, GPU y RAM, discos, servidores de la casa y procesos de desarrollo, con detección de procesos colgados en bucle."
+        },
+        {
+          "title": "Agenda por voz",
+          "text": "Notas rápidas, alarmas, temporizadores y tareas con aviso, que se pueden dictar; Gmail y Calendar en solo lectura para avisar de correos y reuniones."
+        },
+        {
+          "title": "Casa",
+          "text": "Botones de Home Assistant para luces, TV, aspiradora y riego, y control de ventiladores e iluminación RGB del PC."
+        },
+        {
+          "title": "Mascota de escritorio",
+          "text": "Un personaje 3D sobre el escritorio que lee los avisos en voz alta y cambia de ánimo según el estado de los proyectos."
+        }
+      ],
+      "shots": [
+        {
+          "src": "/media/panel/proyectos",
+          "caption": "Proyectos locales: puertos, web pública, git y recursos",
+          "title": "Proyectos"
+        },
+        {
+          "src": "/media/panel/monitor",
+          "caption": "Monitor: hardware, problemas y procesos de desarrollo",
+          "title": "Monitor"
+        },
+        {
+          "src": "/media/panel/agenda",
+          "caption": "Notas, alarmas y tareas con aviso",
+          "title": "Agenda"
+        },
+        {
+          "src": "/media/panel/ha",
+          "caption": "Control de la casa con Home Assistant",
+          "title": "Casa"
+        }
+      ]
+    },
+    {
+      "slug": "smart-riego",
+      "name": "Smart Riego",
+      "type": "App web + IoT",
+      "entity": "Proyecto propio",
+      "startDate": "2026-05",
+      "description": "Calendario de riego del jardín: calcula los próximos riegos según la frecuencia, avisa por Telegram y Home Assistant a las horas configuradas y se marca como regado desde el mismo mensaje.",
+      "summary": "Calendario de riego con avisos por Telegram y Home Assistant; un botón en el mensaje confirma el riego y recalcula el ciclo.",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Telegram",
+        "Docker"
+      ],
+      "thumb": {
+        "base": "/media/riego/calendario",
+        "still": true,
+        "frame": "browser",
+        "domain": "Smart Riego · CasaOS",
+        "alt": "Smart Riego: calendario con riegos hechos, pendientes y próximos"
+      },
+      "highlights": [
+        {
+          "title": "Ciclo automático",
+          "text": "A partir del último riego y la frecuencia en días, el calendario marca lo regado, lo pendiente de hoy y los próximos riegos."
+        },
+        {
+          "title": "Avisos con respuesta",
+          "text": "A las horas configuradas llega un mensaje por Telegram con el botón «Ya regué», que registra el riego sin abrir la app; también avisa a Home Assistant por webhook."
+        },
+        {
+          "title": "Corre en casa",
+          "text": "Contenedor Docker en CasaOS con SQLite y un programador de tareas para los avisos."
+        }
+      ],
+      "shots": [
+        {
+          "src": "/media/riego/calendario",
+          "caption": "Calendario: regado, regar hoy y próximos riegos",
+          "title": "Calendario"
+        },
+        {
+          "src": "/media/riego/marcar",
+          "caption": "Marcar un día como regado recalcula el ciclo",
+          "title": "Marcar riego"
+        },
+        {
+          "src": "/media/riego/configuracion",
+          "caption": "Frecuencia y horarios de los avisos",
+          "title": "Configuración"
+        }
+      ]
     },
     {
       "slug": "sistema-dgm",

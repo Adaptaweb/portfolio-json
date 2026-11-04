@@ -11,9 +11,11 @@ interface Props {
   clips: Clip[]
   app?: string
   device?: 'phone'
+  /** Screenshots instead of clips: each base has -claro/-oscuro .webp versions and they rotate every few seconds. */
+  still?: boolean
 }
 
-const { clips, app = 'Control de Acceso y Casino', device } = Astro.props
+const { clips, app = 'Control de Acceso y Casino', device, still } = Astro.props
 const [first] = clips
 ---
 
@@ -33,18 +35,24 @@ const [first] = clips
         </div>
       )
     }
-    <video
-      data-autoplay
-      data-sequence
-      data-base={first.src}
-      data-phase="claro"
-      src={`${first.src}-claro.mp4`}
-      poster={`${first.src}-claro.webp`}
-      muted
-      playsinline
-      preload="none"
-      aria-label={first.caption}
-    ></video>
+    {
+      still ? (
+        <img data-still src={`${first.src}-claro.webp`} alt={first.caption} decoding="async" />
+      ) : (
+        <video
+          data-autoplay
+          data-sequence
+          data-base={first.src}
+          data-phase="claro"
+          src={`${first.src}-claro.mp4`}
+          poster={`${first.src}-claro.webp`}
+          muted
+          playsinline
+          preload="none"
+          aria-label={first.caption}
+        />
+      )
+    }
   </div>
   <figcaption>
     <span class="live" aria-hidden="true"></span>
@@ -62,30 +70,74 @@ const [first] = clips
 </figure>
 
 <script>
-  import { changeClip, phaseOf } from '@/lib/theme-video'
+  import { changeClip, clipUrl, phaseOf } from '@/lib/theme-video'
 
   type Clip = { src: string; caption: string; title?: string }
 
+  const STILL_INTERVAL = 5_000
+
   document.querySelectorAll<HTMLElement>('[data-playlist]').forEach((root) => {
     const clips: Clip[] = JSON.parse(root.dataset.playlist ?? '[]')
-    const video = root.querySelector('video')!
+    const video = root.querySelector('video')
+    const img = root.querySelector<HTMLImageElement>('img[data-still]')
     const title = root.querySelector<HTMLElement>('[data-title]')!
     const caption = root.querySelector<HTMLElement>('[data-caption]')!
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+    const backdrop = root.closest('[data-stage]')?.querySelector<HTMLVideoElement>('[data-stage-backdrop]')
     let current = 0
+    let timer: number | undefined
+
+    // Screenshots: paint the current one in the Showcase's theme (and the stage backdrop with it), crossfading.
+    function paint() {
+      if (!img) return
+      const src = clipUrl(clips[current].src, phaseOf(root), 'webp')
+      if (img.getAttribute('src') === src) return
+      const next = new Image()
+      next.src = src
+      next
+        .decode()
+        .catch(() => {})
+        .then(() => {
+          img.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' })
+          img.src = src
+          if (backdrop) backdrop.poster = src
+        })
+    }
 
     function show(index: number) {
       current = (index + clips.length) % clips.length
       const clip = clips[current]
-      changeClip(video, clip.src, phaseOf(root))
-      video.setAttribute('aria-label', clip.caption)
+      if (video) {
+        changeClip(video, clip.src, phaseOf(root))
+        video.setAttribute('aria-label', clip.caption)
+      } else if (img) {
+        img.alt = clip.caption
+        paint()
+      }
       title.textContent = clip.title ?? clip.caption
       caption.textContent = clip.caption
       tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === current)))
     }
 
-    video.addEventListener('ended', () => show(current + 1))
-    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)))
+    if (video) {
+      video.addEventListener('ended', () => show(current + 1))
+      tabs.forEach((t, i) => t.addEventListener('click', () => show(i)))
+      return
+    }
+    // Rotate on a timer, restarted on every tab click; follow the light/dark switch of the Showcase.
+    const rotate = () => {
+      clearInterval(timer)
+      timer = window.setInterval(() => !document.hidden && show(current + 1), STILL_INTERVAL)
+    }
+    tabs.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        show(i)
+        rotate()
+      }),
+    )
+    const theme = root.closest<HTMLElement>('[data-demo-mode]')
+    if (theme) new MutationObserver(paint).observe(theme, { attributes: true, attributeFilter: ['data-phase'] })
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) rotate()
   })
 </script>
 
@@ -141,13 +193,17 @@ const [first] = clips
     font-weight: 500;
     color: var(--soft);
   }
-  video {
+  video,
+  img[data-still] {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: top left;
     background: #0f1113;
+  }
+  img[data-still] {
+    aspect-ratio: 16 / 10;
   }
   /* Phone: 1080 × 2338 screen inside a bezel with a punch-hole camera, as in DemoVideo */
   .phone .frame {
