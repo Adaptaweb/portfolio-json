@@ -449,12 +449,38 @@
       "type": "App web (PWA)",
       "entity": "Proyecto propio",
       "startDate": "2026-05",
-      "description": "Gestión de finanzas personales: gastos por categoría y tarjeta, cuotas, suscripciones y cuentas de ahorro, con bancos chilenos y sugerencias con IA. En producción como app web instalable.",
+      "description": "Finanzas personales sin claves del banco: reenvías los avisos de compra de tu correo y cada gasto llega solo, con su comercio y su categoría. Cuotas, suscripciones, topes por categoría, ahorros con metas y alertas, en una app web instalable.",
       "keywords": [
         "React",
-        "Node.js"
+        "Node.js",
+        "PostgreSQL",
+        "Gemini",
+        "Cloudflare Workers",
+        "PWA"
       ],
-      "url": "https://gastos.adaptaweb.cl/",
+      "highlights": [
+        {
+          "title": "Gastos que llegan solos",
+          "text": "Un filtro de Gmail u Outlook reenvía solo los avisos de compra a un Worker de correo en Cloudflare; el servidor los lee, reconoce el comercio con su logo y anota la compra. Sin conectarse al banco ni pedir claves."
+        },
+        {
+          "title": "Cartolas y bancos chilenos",
+          "text": "Lectura de cartolas en PDF de tarjetas, cuentas corrientes y líneas de crédito de Banco de Chile, BCI, Itaú, Santander, Tenpo y otros, con conciliación para no duplicar movimientos."
+        },
+        {
+          "title": "Clasificación con IA",
+          "text": "Gemini clasifica cada movimiento en compras, cuotas, suscripciones, transferencias o ingresos, y las categorías aprenden de cada corrección."
+        },
+        {
+          "title": "Control del mes",
+          "text": "Cuotas y suscripciones con lo que falta pagar, compras en dólares convertidas, topes por categoría con alertas push y por correo, resumen semanal y ahorros con metas y proyección."
+        },
+        {
+          "title": "Producto completo",
+          "text": "App instalable (PWA) en iPhone, Android y computador, landing con video, prueba gratis de 40 días y cobro por suscripción con Mercado Pago, con webhooks verificados contra la API."
+        }
+      ],
+      "url": "https://kuentasklaras.cl/",
       "media": [
         {
           "src": "/media/gastos/transacciones",
@@ -490,8 +516,9 @@
       "promo": {
         "src": "/media/gastos/presentacion.mp4",
         "poster": "/media/gastos/presentacion.webp",
-        "caption": "Video de presentación de Kuentas Klaras"
-      }
+        "caption": "Video de presentación de Kuentas Klaras (datos ficticios)"
+      },
+      "summary": "Los gastos llegan solos desde los avisos del banco: lectura de correos y cartolas de más de 8 bancos chilenos, clasificación con IA que aprende de ti, topes con alertas push y cobro por suscripción. En producción."
     },
     {
       "slug": "ideas-blueprint",
