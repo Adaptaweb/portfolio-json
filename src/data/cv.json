@@ -704,14 +704,16 @@
       "type": "App de escritorio",
       "entity": "Proyecto propio · uso personal",
       "startDate": "2026-10",
-      "description": "Mi centro de mando en Windows: levanta y detiene cada proyecto local revisando antes que sus puertos estén libres, vigila sus webs públicas y el hardware del PC, y una mascota 3D avisa de correos, reuniones, caídas y alarmas.",
-      "summary": "App de escritorio para uso personal: proyectos locales con sus puertos y webs, monitor de hardware y procesos, notas y alarmas por voz, y control de la casa con Home Assistant.",
+      "description": "Mi centro de mando en Windows: levanta y detiene cada proyecto local revisando antes sus puertos, vigila sus webs y el PC, y una mascota 3D que obedece a la voz avisa de correos, reuniones, caídas y alarmas, y maneja la casa y sus cámaras.",
+      "summary": "App de escritorio para uso personal: proyectos locales con sus puertos y webs, monitor de hardware y procesos, asistente por voz con palabra de activación, reglas automáticas, cámaras y control de la casa con Home Assistant.",
       "keywords": [
         "Python",
         "pywebview",
         "JavaScript",
         "Three.js",
-        "Home Assistant"
+        "Home Assistant",
+        "Vosk",
+        "Gemini"
       ],
       "thumb": {
         "base": "/media/panel/proyectos",
@@ -735,12 +737,16 @@
           "text": "Uso y temperatura de CPU, GPU y RAM, discos, servidores de la casa y procesos de desarrollo, con detección de procesos colgados en bucle."
         },
         {
-          "title": "Agenda por voz",
-          "text": "Notas rápidas, alarmas, temporizadores y tareas con aviso, que se pueden dictar; Gmail y Calendar en solo lectura para avisar de correos y reuniones."
+          "title": "Asistente por voz",
+          "text": "Escucha una palabra de activación sin internet (Vosk) y resuelve lo dicho con un catálogo de frases; lo que no reconoce lo decide Gemini entre las acciones disponibles. Responde con voces neuronales y maneja notas, alarmas, temporizadores y tareas."
         },
         {
-          "title": "Casa",
-          "text": "Botones de Home Assistant para luces, TV, aspiradora y riego, y control de ventiladores e iluminación RGB del PC."
+          "title": "Reglas automáticas",
+          "text": "A tal hora o cada tantos minutos, si pasa algo, di o haz esto: reglas que corren solas, más un resumen del día y un mini reproductor que controla la música que suena en Windows."
+        },
+        {
+          "title": "Casa y cámaras",
+          "text": "Luces, escenas, TV, aspiradora y riego de Home Assistant; cámaras en vivo desde go2rtc en una Raspberry Pi 5, con movimiento y fotos, a través de un puente local que nunca expone la clave al navegador."
         },
         {
           "title": "Mascota de escritorio",
