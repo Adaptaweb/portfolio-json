@@ -664,6 +664,81 @@
       ]
     },
     {
+      "slug": "limbar",
+      "name": "Limbar",
+      "type": "App de escritorio · Windows",
+      "entity": "Proyecto propio · basado en Crest",
+      "startDate": "2026-12",
+      "description": "Barra de tareas propia para Windows, una por pantalla, con fondos de pantalla en video, notch opcional y widgets. Es un fork de código abierto de Crest (Andrea Loroni): le sumé la barra por monitor configurable desde la misma barra, los fondos en movimiento decodificados en la GPU, las baterías de dispositivos por receptor USB, la notch en su propia pestaña y actualizaciones firmadas desde las releases de GitHub.",
+      "summary": "Fork de Crest para Windows: una barra de tareas por pantalla, fondos de video por GPU, baterías de dispositivos y actualización automática firmada.",
+      "keywords": [
+        "Tauri",
+        "Rust",
+        "React",
+        "TypeScript",
+        "Win32",
+        "Media Foundation"
+      ],
+      "url": "https://github.com/Adaptaweb/limbar",
+      "urlLabel": "Ver en GitHub",
+      "thumb": {
+        "base": "/media/limbar/barras",
+        "still": true,
+        "frame": "browser",
+        "domain": "Limbar · Windows 11",
+        "alt": "Las barras de Limbar en la pantalla principal y la secundaria"
+      },
+      "highlights": [
+        {
+          "title": "Una barra por pantalla",
+          "text": "Cada monitor tiene su barra, con sus elementos, altura y tamaños; la barra misma hace de menú de configuración y el Inicio se abre en la pantalla donde lo pulsas."
+        },
+        {
+          "title": "Fondos en movimiento",
+          "text": "Un video distinto detrás de los iconos de cada pantalla, decodificado en la tarjeta gráfica con Media Foundation y Direct3D 11; se pausa solo cuando una ventana lo tapa, con batería o con el PC bloqueado."
+        },
+        {
+          "title": "Baterías de tus dispositivos",
+          "text": "Ratón, teclado, audífonos y mando por Bluetooth o por receptor USB, con el orden que elijas y una página de detalle."
+        },
+        {
+          "title": "Se actualiza sola",
+          "text": "Busca versiones en las releases de GitHub, comprueba la firma del instalador y se reinicia; o solo avisa, si lo prefieres."
+        },
+        {
+          "title": "Código abierto",
+          "text": "GPL-3.0, con el crédito a Crest y a L4-Notchbar, de los que parte todo el trabajo de base."
+        }
+      ],
+      "shots": [
+        {
+          "src": "/media/limbar/barras",
+          "caption": "La barra de la pantalla principal y la de la secundaria, cada una con sus elementos",
+          "title": "Barras"
+        },
+        {
+          "src": "/media/limbar/ajustes-barra",
+          "caption": "Configuración por pantalla: la barra misma hace de menú",
+          "title": "Por pantalla"
+        },
+        {
+          "src": "/media/limbar/notch",
+          "caption": "La notch en su propia pestaña, con su interruptor",
+          "title": "Notch"
+        },
+        {
+          "src": "/media/limbar/baterias",
+          "caption": "Baterías de dispositivos por Bluetooth y receptor USB",
+          "title": "Baterías"
+        },
+        {
+          "src": "/media/limbar/actualizaciones",
+          "caption": "Actualizaciones firmadas desde las releases de GitHub",
+          "title": "Actualizaciones"
+        }
+      ]
+    },
+    {
       "slug": "kecomo",
       "name": "KeComo",
       "type": "App móvil",

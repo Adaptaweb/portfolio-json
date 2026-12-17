@@ -59,7 +59,7 @@ const columns = p.architecture
         <div><dt>Stack</dt><dd>{p.keywords.join(' · ')}</dd></div>
         {p.url && (
           <div>
-            <dt>En producción</dt>
+            <dt>{p.url.includes('github.com') ? 'Código' : 'En producción'}</dt>
             <dd><a class="live-link" href={p.url} target="_blank" rel="noopener">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <Icon name="arrow-up-right" size={14} /></a></dd>
           </div>
         )}
