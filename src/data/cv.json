@@ -756,28 +756,28 @@
       "shots": [
         {
           "src": "/media/panel/proyectos",
-          "caption": "Proyectos locales: puertos, web pública, git y recursos",
+          "caption": "Proyectos locales con puertos, web pública, git y recursos, y el mini reproductor de música (datos ficticios)",
           "title": "Proyectos"
+        },
+        {
+          "src": "/media/panel/monitor",
+          "caption": "Monitor: problemas por revisar, hardware, procesos de desarrollo y discos (datos ficticios)",
+          "title": "Monitor"
+        },
+        {
+          "src": "/media/panel/agenda",
+          "caption": "Hoy: agenda del día, alarmas y temporizadores, y correos sin leer (datos ficticios)",
+          "title": "Hoy"
+        },
+        {
+          "src": "/media/panel/ha",
+          "caption": "Casa: escenas y accesorios de Home Assistant, al estilo de la app Casa de iOS (datos ficticios)",
+          "title": "Casa"
         },
         {
           "src": "/media/panel/mascota",
           "caption": "Modo mascota: el panel se reduce a un personaje sobre el escritorio con la lista de proyectos (modelo 3D de Gengar por nguyenlouis32, CC BY 4.0)",
           "title": "Modo mascota"
-        },
-        {
-          "src": "/media/panel/monitor",
-          "caption": "Monitor: hardware, problemas y procesos de desarrollo",
-          "title": "Monitor"
-        },
-        {
-          "src": "/media/panel/agenda",
-          "caption": "Notas, alarmas y tareas con aviso",
-          "title": "Agenda"
-        },
-        {
-          "src": "/media/panel/ha",
-          "caption": "Control de la casa con Home Assistant",
-          "title": "Casa"
         }
       ]
     },
