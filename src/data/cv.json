@@ -622,7 +622,7 @@
         "src": "/media/famidoc/presentacion.mp4",
         "poster": "/media/famidoc/presentacion.webp",
         "caption": "Video de presentación de Famidoc (música original, datos ficticios)",
-        "vertical": true,
+        "vertical": false,
         "youtube": "https://www.youtube.com/watch?v=gTb30ZhP7JM"
       }
     },

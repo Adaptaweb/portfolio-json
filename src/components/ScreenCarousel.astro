@@ -1,0 +1,428 @@
+---
+// Coverflow carousel for designed store screenshots (9:16). The track is a native scroll-snap strip,
+// so touch, trackpad and keyboard scrolling work without a library; a script only tilts the slides
+// by their distance to the centre, moves the blurred backdrop and keeps controls and caption in step.
+import Icon from './Icon.astro'
+
+interface Props {
+  slides: { src: string; caption: string }[]
+  label: string
+  note?: string
+}
+
+const { slides, label, note } = Astro.props
+---
+
+<section class="carousel" aria-roledescription="carrusel" aria-label={label} data-carousel>
+  <div class="ambient" aria-hidden="true">
+    {slides.map((s, i) => <img src={s.src} alt="" class:list={{ on: i === 0 }} loading="lazy" decoding="async" />)}
+  </div>
+
+  <ul class="track" tabindex="0">
+    {
+      slides.map((s, i) => (
+        <li class="slide" aria-roledescription="diapositiva" aria-label={`${i + 1} de ${slides.length}: ${s.caption}`}>
+          <button type="button" class="face" tabindex="-1" aria-label={`Ver ${s.caption}`}>
+            <img src={s.src} alt={s.caption} width="720" height="1280" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="bar">
+    <button type="button" class="nav prev" aria-label="Anterior"><Icon name="arrow-left" size={18} /></button>
+    <div class="info">
+      <p class="caption" aria-live="polite">{slides[0].caption}</p>
+      <div class="dots" role="tablist" aria-label="Elegir captura">
+        {slides.map((s, i) => (
+          <button type="button" role="tab" class="dot" aria-label={s.caption} aria-selected={i === 0 ? 'true' : 'false'}>
+            <span />
+          </button>
+        ))}
+      </div>
+    </div>
+    <button type="button" class="nav next" aria-label="Siguiente"><Icon name="arrow" size={18} /></button>
+  </div>
+  {note && <p class="note">{note}</p>}
+</section>
+
+<style>
+  .carousel {
+    --slide: clamp(190px, 26vw, 270px);
+    --gap: clamp(8px, 1.4vw, 18px);
+    --autoplay: 4.5s;
+    position: relative;
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+    padding: 36px 0 28px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #0b0c0e;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Blurred copy of the centred screenshot, so the stage takes its colours. */
+  .ambient {
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ambient img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(70px) saturate(1.3);
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 0.8s ease;
+  }
+  .ambient img.on {
+    opacity: 0.38;
+  }
+  .ambient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 55% at 50% 45%, transparent, #0b0c0e 85%);
+  }
+
+  .track {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 18px calc(50% - var(--slide) / 2) 26px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    perspective: 1400px;
+    outline: none;
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    cursor: grab;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track.dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+  .slide {
+    flex: 0 0 var(--slide);
+    scroll-snap-align: center;
+    transform-style: preserve-3d;
+  }
+  .face {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: none;
+    cursor: pointer;
+    transform: translateZ(calc(var(--d, 0) * -140px)) rotateY(calc(var(--r, 0) * 1deg)) scale(calc(1 - var(--d, 0) * 0.1));
+    opacity: calc(1 - var(--d, 0) * 0.35);
+    filter: brightness(calc(1 - var(--d, 0) * 0.35));
+    transition:
+      box-shadow 0.4s ease,
+      outline-color 0.3s ease;
+    will-change: transform;
+    outline: 1px solid transparent;
+    outline-offset: 4px;
+  }
+  .face img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    user-select: none;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 40px 70px -35px rgb(0 0 0 / 0.95);
+  }
+  .slide.active .face {
+    box-shadow: 0 30px 90px -30px color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+  .track:focus-visible .slide.active .face {
+    outline-color: var(--accent);
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    width: min(100% - 40px, 560px);
+    margin: 0 auto;
+  }
+  .nav {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(12px);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .nav:hover {
+    background: rgb(255 255 255 / 0.12);
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+  .nav:active {
+    transform: scale(0.94);
+  }
+  .info {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .caption {
+    min-height: 1.4em;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 16px;
+    text-align: center;
+    text-wrap: balance;
+    transition: opacity 0.25s ease;
+  }
+  .caption.swap {
+    opacity: 0;
+  }
+  .dots {
+    display: flex;
+    gap: 2px;
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .dot span {
+    position: relative;
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.25);
+    overflow: hidden;
+    transition:
+      width 0.35s ease,
+      background 0.35s ease;
+  }
+  .dot[aria-selected='true'] span {
+    width: 26px;
+    background: rgb(255 255 255 / 0.18);
+  }
+  /* The active dot fills up while autoplay waits for the next slide. */
+  .dot[aria-selected='true'] span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+  .carousel.playing .dot[aria-selected='true'] span::after {
+    animation: fill var(--autoplay) linear forwards;
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .carousel {
+      --slide: 62vw;
+      padding-top: 24px;
+      border-radius: 18px;
+    }
+    .nav {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .face {
+      transform: scale(calc(1 - var(--d, 0) * 0.08));
+    }
+    .ambient img {
+      transition: none;
+    }
+  }
+
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('.track')!
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')]
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')]
+    const glows = [...root.querySelectorAll<HTMLImageElement>('.ambient img')]
+    const caption = root.querySelector<HTMLElement>('.caption')!
+    const captions = slides.map((s) => s.querySelector('img')!.alt)
+    const delay = parseFloat(getComputedStyle(root).getPropertyValue('--autoplay')) * 1000 || 4500
+    let active = -1
+    let timer = 0
+    let frame = 0
+    let visible = false
+    let held = false
+    // Slide a click is heading to while the smooth scroll runs, so quick repeated clicks keep advancing.
+    let pending: number | null = null
+
+    const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2
+    const go = (i: number, smooth = true) => {
+      const n = (i + slides.length) % slides.length
+      pending = n
+      track.scrollTo({ left: centerOf(slides[n]) - track.clientWidth / 2, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' })
+    }
+
+    const setActive = (i: number) => {
+      if (i === pending) pending = null
+      if (i === active) return
+      active = i
+      slides.forEach((s, k) => s.classList.toggle('active', k === i))
+      dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)))
+      glows.forEach((g, k) => g.classList.toggle('on', k === i))
+      caption.classList.add('swap')
+      setTimeout(() => {
+        caption.textContent = captions[i]
+        caption.classList.remove('swap')
+      }, 180)
+      schedule()
+    }
+
+    // Tilt each slide by its distance to the centre: the centred one faces forward, the rest turn away.
+    const paint = () => {
+      frame = 0
+      const mid = track.scrollLeft + track.clientWidth / 2
+      let best = 0
+      let bestD = Infinity
+      slides.forEach((s, k) => {
+        const off = (centerOf(s) - mid) / s.offsetWidth
+        const d = Math.min(Math.abs(off), 3)
+        s.style.setProperty('--d', d.toFixed(3))
+        s.style.setProperty('--r', (Math.max(-1, Math.min(1, off)) * -32).toFixed(2))
+        s.style.zIndex = String(100 - Math.round(d * 10))
+        if (d < bestD) {
+          bestD = d
+          best = k
+        }
+      })
+      setActive(best)
+    }
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(paint)
+    }
+
+    // Autoplay only while the carousel is on screen, nobody is pointing at it and motion is welcome.
+    function schedule() {
+      clearTimeout(timer)
+      const on = visible && !held && !reduce.matches && !document.hidden
+      root.classList.toggle('playing', on)
+      if (on) timer = window.setTimeout(() => go(active + 1), delay)
+    }
+    const hold = (v: boolean) => {
+      held = v
+      // Restart the dot fill from zero when autoplay resumes.
+      root.classList.remove('playing')
+      void root.offsetWidth
+      schedule()
+    }
+
+    track.addEventListener('scroll', request, { passive: true })
+    addEventListener('resize', request)
+    const current = () => pending ?? active
+    root.querySelector('.prev')!.addEventListener('click', () => go(current() - 1))
+    root.querySelector('.next')!.addEventListener('click', () => go(current() + 1))
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)))
+    slides.forEach((s, k) =>
+      s.querySelector('.face')!.addEventListener('click', () => {
+        if (!moved) go(k)
+      }),
+    )
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(current() + 1)
+      else if (e.key === 'ArrowLeft') go(current() - 1)
+      else return
+      e.preventDefault()
+    })
+    root.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hold(true))
+    root.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hold(false))
+    root.addEventListener('focusin', () => hold(true))
+    root.addEventListener('focusout', (e) => !root.contains(e.relatedTarget as Node) && hold(false))
+    track.addEventListener('touchstart', () => hold(true), { passive: true })
+    track.addEventListener('touchend', () => setTimeout(() => hold(false), 1500), { passive: true })
+    document.addEventListener('visibilitychange', schedule)
+    reduce.addEventListener('change', schedule)
+
+    // Mouse drag to scroll (touch already scrolls natively).
+    let startX = 0
+    let startLeft = 0
+    let moved = false
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      startX = e.clientX
+      startLeft = track.scrollLeft
+      moved = false
+      pending = null
+      track.classList.add('dragging')
+      track.setPointerCapture(e.pointerId)
+    })
+    track.addEventListener('pointermove', (e) => {
+      if (!track.classList.contains('dragging')) return
+      const dx = e.clientX - startX
+      if (Math.abs(dx) > 4) moved = true
+      track.scrollLeft = startLeft - dx
+    })
+    const drop = () => {
+      if (!track.classList.contains('dragging')) return
+      track.classList.remove('dragging')
+      // Snap to the slide nearest the centre after a drag.
+      paint()
+      go(active)
+      setTimeout(() => (moved = false), 0)
+    }
+    track.addEventListener('pointerup', drop)
+    track.addEventListener('pointercancel', drop)
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+        schedule()
+      },
+      { threshold: 0.4 },
+    ).observe(root)
+
+    go(0, false)
+    paint()
+  }
+</script>
