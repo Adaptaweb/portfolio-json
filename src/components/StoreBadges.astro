@@ -1,0 +1,70 @@
+---
+// Store links for an app: the official Google Play badge and, while there is no iOS version, a "próximamente" pill.
+// No App Store badge for an app that is not there yet (Apple's badge rules only allow it for live apps).
+import Icon from './Icon.astro'
+
+interface Props {
+  stores: { googlePlay?: string; ios?: string }
+  name: string
+  size?: 'sm' | 'md'
+  class?: string
+}
+
+const { stores, name, size = 'md', class: className } = Astro.props
+---
+
+<div class:list={['stores', size, className]}>
+  {stores.googlePlay && (
+    <a class="play" href={stores.googlePlay} target="_blank" rel="noopener">
+      <img src="/media/stores/google-play-es.webp" width="646" height="250" alt={`Disponible en Google Play: ${name}`} loading="lazy" decoding="async" />
+    </a>
+  )}
+  {stores.ios === 'soon' && (
+    <span class="soon">
+      <Icon name="apple" size={size === 'sm' ? 14 : 16} />
+      <span>iOS · próximamente</span>
+    </span>
+  )}
+</div>
+
+<style>
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .play {
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+  }
+  .play:hover {
+    transform: translateY(-2px);
+  }
+  .play img {
+    display: block;
+    width: auto;
+    height: 52px;
+  }
+  .sm .play img {
+    height: 40px;
+  }
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px dashed var(--line-2);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .sm .soon {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+</style>

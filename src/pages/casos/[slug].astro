@@ -6,6 +6,7 @@ import DemoVideo from '@/components/DemoVideo.astro'
 import WebPlaylist from '@/components/WebPlaylist.astro'
 import Stage from '@/components/Stage.astro'
 import Showcase from '@/components/Showcase.astro'
+import StoreBadges from '@/components/StoreBadges.astro'
 import { projects, formatRange, hasDetailPage, type Project } from '@/lib/cv'
 
 export const getStaticPaths = (() => {
@@ -62,14 +63,35 @@ const columns = p.architecture
           </div>
         )}
       </dl>
+      {p.stores && <StoreBadges stores={p.stores} name={p.name} />}
     </header>
 
     {
       p.promo && (
         <figure class:list={['promo', { vertical: p.promo.vertical }]}>
           <video src={p.promo.src} poster={p.promo.poster} controls playsinline preload="metadata" aria-label={p.promo.caption}></video>
-          <figcaption>{p.promo.caption}</figcaption>
+          <figcaption>
+            {p.promo.caption}
+            {p.promo.youtube && (
+              <a class="yt" href={p.promo.youtube} target="_blank" rel="noopener">Ver en YouTube <Icon name="arrow-up-right" size={14} /></a>
+            )}
+          </figcaption>
         </figure>
+      )
+    }
+
+    {
+      p.gallery && (
+        <section class="gallery" aria-label={`Capturas de ${p.name}`}>
+          <ul>
+            {p.gallery.map((g) => (
+              <li>
+                <img src={g.src} alt={g.caption} width="720" height="1280" loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+          <p class="gallery-note">Capturas de la ficha de Google Play (datos ficticios)</p>
+        </section>
       )
     }
 
@@ -313,8 +335,56 @@ const columns = p.architecture
     aspect-ratio: 9 / 16;
   }
   .promo figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
     font-size: 14px;
     color: var(--muted);
+  }
+  .yt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .yt:hover {
+    color: var(--accent-hover);
+  }
+  /* Store screenshots: a strip that scrolls sideways, one snap per screenshot. */
+  .gallery {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .gallery ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(180px, 22%, 240px);
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 4px 16px;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .gallery li {
+    scroll-snap-align: start;
+  }
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px var(--line-2),
+      0 30px 60px -35px rgb(0 0 0 / 0.9);
+  }
+  .gallery-note {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
   }
   .block {
     display: grid;

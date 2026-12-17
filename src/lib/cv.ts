@@ -1,6 +1,6 @@
 import cv from '@cv'
 
-export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media' | 'url' | 'urlLabel' | 'thumb' | 'highlights' | 'shortName' | 'uxDetails' | 'shots' | 'beta' | 'promo'> & {
+export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media' | 'url' | 'urlLabel' | 'thumb' | 'highlights' | 'shortName' | 'uxDetails' | 'shots' | 'stores' | 'gallery' | 'promo'> & {
   endDate?: string
   /** Name for tight spots (browser bar of the demo, command palette). */
   shortName?: string
@@ -16,13 +16,15 @@ export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media
    * `still`: the base only has -claro/-oscuro screenshots, no clip.
    */
   thumb?: { src?: string; base?: string; still?: boolean; frame: 'phone' | 'browser'; alt: string; domain?: string; video?: string; wide?: boolean }
-  /** Launch video (with sound) shown on the case page: `src` is the .mp4, `poster` its cover. */
-  promo?: { src: string; poster: string; caption: string; vertical?: boolean }
+  /** Launch video (with sound) shown on the case page: `src` is the .mp4, `poster` its cover, `youtube` the published copy. */
+  promo?: { src: string; poster: string; caption: string; vertical?: boolean; youtube?: string }
   media?: { src: string; caption: string; title?: string; device?: 'phone' | 'tablet' }[]
   /** Screenshots for the case page, each a base with -claro/-oscuro .webp versions (no recording). */
   shots?: { src: string; caption: string; title?: string }[]
-  /** Closed testing: steps to join, shown in a dialog from the card's Google Play button. */
-  beta?: { label: string; intro: string; steps: { text: string; url?: string; cta?: string }[] }
+  /** App store listings: a Google Play link and the iOS state ('soon' shows "próximamente"). */
+  stores?: { googlePlay?: string; ios?: string }
+  /** Designed store screenshots (9:16, phone already drawn in), shown as a strip on the case page. */
+  gallery?: { src: string; caption: string }[]
   problem?: string
   context?: string[]
   decisions?: { title: string; text: string }[]
@@ -58,7 +60,7 @@ export function yearOf(date?: string) {
 export const profile = (network: string) => basics.profiles.find((p) => p.network === network)
 
 /** Projects with more to show than their card (write-up, demo clips or a known role) get a /casos page. */
-export const hasDetailPage = (p: Project) => Boolean(p.problem || p.media || p.shots || p.entity === 'Workmate')
+export const hasDetailPage = (p: Project) => Boolean(p.problem || p.media || p.shots || p.gallery || p.entity === 'Workmate')
 
 export const PDF_PATH = '/cv-alejandro-tamayo.pdf'
 export const PDF_ATS_PATH = '/cv-alejandro-tamayo-ats.pdf'

@@ -547,7 +547,7 @@
       "entity": "Proyecto propio",
       "startDate": "2026-10",
       "description": "Los documentos, la agenda y los avisos de toda la familia en el teléfono: compártele un PDF o una foto y la app lo cifra, lee su texto sin internet y propone de quién es, de qué tipo y cuándo vence. Sin cuentas ni publicidad.",
-      "summary": "Comparte un documento y se ordena solo: OCR en el teléfono, agenda familiar, remedios, trámites y avisos de vencimiento, con sincronización cifrada de extremo a extremo entre los teléfonos de la familia.",
+      "summary": "Comparte un documento y se ordena solo: OCR en el teléfono, agenda familiar, remedios, trámites y avisos de vencimiento, con sincronización cifrada de extremo a extremo entre los teléfonos de la familia. Disponible en Google Play.",
       "keywords": [
         "Flutter",
         "Riverpod",
@@ -558,7 +558,7 @@
         "RevenueCat"
       ],
       "thumb": {
-        "base": "/media/famidoc/hoy",
+        "src": "/media/famidoc/inicio.webp",
         "frame": "phone",
         "alt": "Famidoc: inicio con la familia, la tarjeta de emergencia y lo de hoy"
       },
@@ -580,62 +580,50 @@
           "text": "Base y archivos cifrados en el teléfono, bloqueo con huella o PIN y sincronización entre los teléfonos de la familia por QR, cifrada de extremo a extremo con un servidor en Cloudflare que nunca puede leer nada."
         }
       ],
-      "beta": {
-        "label": "Probar la beta",
-        "intro": "Famidoc está en prueba cerrada en Google Play. Para instalarla:",
-        "steps": [
-          {
-            "text": "Únete al grupo de verificadores con tu cuenta de Gmail.",
-            "url": "https://groups.google.com/g/famidoc-testers",
-            "cta": "Unirme al grupo"
-          },
-          {
-            "text": "Con la misma cuenta, abre la ficha de la app y toca «Convertirse en verificador».",
-            "url": "https://play.google.com/store/apps/details?id=cl.famidoc.app",
-            "cta": "Abrir en Google Play"
-          },
-          {
-            "text": "Instálala desde Play Store y déjala instalada 14 días. Ábrela de vez en cuando."
-          }
-        ]
+      "stores": {
+        "googlePlay": "https://play.google.com/store/apps/details?id=cl.famidoc.app",
+        "ios": "soon"
       },
-      "media": [
+      "gallery": [
         {
-          "src": "/media/famidoc/hoy",
-          "title": "Hoy y agenda",
-          "caption": "Lo de hoy en el inicio y la agenda de la familia por mes (datos ficticios)",
-          "device": "phone"
+          "src": "/media/famidoc/play-1-inicio.webp",
+          "caption": "Los documentos de tu familia, en orden"
         },
         {
-          "src": "/media/famidoc/revisar",
-          "title": "Revisar",
-          "caption": "Revisión rápida: la app propone de quién es y qué tipo de documento es (datos ficticios)",
-          "device": "phone"
+          "src": "/media/famidoc/play-2-familia-conectada.webp",
+          "caption": "Toda la familia, con la misma información"
         },
         {
-          "src": "/media/famidoc/familia",
-          "title": "Familia",
-          "caption": "Personas, mascotas, casa y auto, cada uno con su ficha (datos ficticios)",
-          "device": "phone"
+          "src": "/media/famidoc/play-3-compartir.webp",
+          "caption": "Compártelo y se ordena solo"
         },
         {
-          "src": "/media/famidoc/emergencia",
-          "title": "Emergencia",
-          "caption": "Tarjeta de emergencia para mostrar al médico, a pantalla completa (datos ficticios)",
-          "device": "phone"
+          "src": "/media/famidoc/play-4-agenda.webp",
+          "caption": "La agenda de la familia"
         },
         {
-          "src": "/media/famidoc/auto",
-          "title": "Auto",
-          "caption": "Ficha del auto con patente, permiso de circulación y avisos (datos ficticios)",
-          "device": "phone"
+          "src": "/media/famidoc/play-5-vencimientos.webp",
+          "caption": "Te avisa antes de que venza"
+        },
+        {
+          "src": "/media/famidoc/play-6-ficha.webp",
+          "caption": "Remedios y datos clave a mano"
+        },
+        {
+          "src": "/media/famidoc/play-7-auto-casa-mascotas.webp",
+          "caption": "Personas, mascotas, casa y auto"
+        },
+        {
+          "src": "/media/famidoc/play-8-emergencia.webp",
+          "caption": "Lo importante, a un toque"
         }
       ],
       "promo": {
         "src": "/media/famidoc/presentacion.mp4",
         "poster": "/media/famidoc/presentacion.webp",
         "caption": "Video de presentación de Famidoc (música original, datos ficticios)",
-        "vertical": true
+        "vertical": true,
+        "youtube": "https://www.youtube.com/watch?v=gTb30ZhP7JM"
       }
     },
     {
