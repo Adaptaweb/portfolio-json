@@ -546,20 +546,40 @@
       "type": "App Flutter",
       "entity": "Proyecto propio",
       "startDate": "2026-10",
-      "description": "Documentos de la familia, ordenados y seguros: compártele un PDF o una foto y la app lo cifra, lee su texto en el teléfono y propone de quién es, de qué tipo y cuándo vence. Sin cuentas ni publicidad.",
-      "summary": "Comparte un documento y se ordena solo: OCR en el teléfono, clasificación por RUT o nombre, avisos de vencimiento y tarjeta de emergencia, todo cifrado. En prueba cerrada en Google Play.",
+      "description": "Los documentos, la agenda y los avisos de toda la familia en el teléfono: compártele un PDF o una foto y la app lo cifra, lee su texto sin internet y propone de quién es, de qué tipo y cuándo vence. Sin cuentas ni publicidad.",
+      "summary": "Comparte un documento y se ordena solo: OCR en el teléfono, agenda familiar, remedios, trámites y avisos de vencimiento, con sincronización cifrada de extremo a extremo entre los teléfonos de la familia.",
       "keywords": [
         "Flutter",
         "Riverpod",
         "drift",
         "ML Kit",
-        "Firebase"
+        "Cloudflare Workers",
+        "Firebase",
+        "RevenueCat"
       ],
       "thumb": {
-        "base": "/media/famidoc/revisar",
+        "base": "/media/famidoc/hoy",
         "frame": "phone",
-        "alt": "Famidoc: inicio con documentos por revisar y próximos vencimientos"
+        "alt": "Famidoc: inicio con la familia, la tarjeta de emergencia y lo de hoy"
       },
+      "highlights": [
+        {
+          "title": "Se ordena solo",
+          "text": "Comparte un PDF o una foto desde WhatsApp, el correo o la cámara; la app lee el texto en el teléfono, propone de quién es por RUT o nombre y qué tipo de documento es, y aprende de cada corrección."
+        },
+        {
+          "title": "Agenda de la familia",
+          "text": "Calendario por mes o en lista con controles, pagos, vencimientos y cumpleaños; remedios con horario y registro de tomas, y trámites asignados a cada persona."
+        },
+        {
+          "title": "Fichas y emergencia",
+          "text": "Ficha de cada integrante, mascota, casa y auto con sus datos y documentos; lectura de la cédula y la licencia en el teléfono, y tarjeta «Mostrar al médico» a pantalla completa."
+        },
+        {
+          "title": "Familia conectada y privada",
+          "text": "Base y archivos cifrados en el teléfono, bloqueo con huella o PIN y sincronización entre los teléfonos de la familia por QR, cifrada de extremo a extremo con un servidor en Cloudflare que nunca puede leer nada."
+        }
+      ],
       "beta": {
         "label": "Probar la beta",
         "intro": "Famidoc está en prueba cerrada en Google Play. Para instalarla:",
@@ -581,34 +601,40 @@
       },
       "media": [
         {
+          "src": "/media/famidoc/hoy",
+          "title": "Hoy y agenda",
+          "caption": "Lo de hoy en el inicio y la agenda de la familia por mes (datos ficticios)",
+          "device": "phone"
+        },
+        {
           "src": "/media/famidoc/revisar",
           "title": "Revisar",
           "caption": "Revisión rápida: la app propone de quién es y qué tipo de documento es (datos ficticios)",
           "device": "phone"
         },
         {
-          "src": "/media/famidoc/buscar",
-          "title": "Buscar",
-          "caption": "Búsqueda en el texto de todos los documentos (datos ficticios)",
-          "device": "phone"
-        },
-        {
           "src": "/media/famidoc/familia",
           "title": "Familia",
-          "caption": "Ficha de cada integrante y tarjeta de emergencia para el médico (datos ficticios)",
+          "caption": "Personas, mascotas, casa y auto, cada uno con su ficha (datos ficticios)",
           "device": "phone"
         },
         {
-          "src": "/media/famidoc/avisos",
-          "title": "Avisos",
-          "caption": "Vencimientos de la familia, ordenados por fecha (datos ficticios)",
+          "src": "/media/famidoc/emergencia",
+          "title": "Emergencia",
+          "caption": "Tarjeta de emergencia para mostrar al médico, a pantalla completa (datos ficticios)",
+          "device": "phone"
+        },
+        {
+          "src": "/media/famidoc/auto",
+          "title": "Auto",
+          "caption": "Ficha del auto con patente, permiso de circulación y avisos (datos ficticios)",
           "device": "phone"
         }
       ],
       "promo": {
         "src": "/media/famidoc/presentacion.mp4",
         "poster": "/media/famidoc/presentacion.webp",
-        "caption": "Video de presentación de Famidoc",
+        "caption": "Video de presentación de Famidoc (música original, datos ficticios)",
         "vertical": true
       }
     },
