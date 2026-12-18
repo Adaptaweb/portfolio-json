@@ -682,11 +682,11 @@
       "url": "https://github.com/Adaptaweb/limbar",
       "urlLabel": "Ver en GitHub",
       "thumb": {
-        "base": "/media/limbar/barras",
+        "base": "/media/limbar/portada",
         "still": true,
         "frame": "browser",
         "domain": "Limbar · Windows 11",
-        "alt": "Las barras de Limbar en la pantalla principal y la secundaria"
+        "alt": "El logo de Limbar sobre un fondo de lluvia, con su barra de tareas abajo"
       },
       "highlights": [
         {
@@ -700,6 +700,10 @@
         {
           "title": "Baterías de tus dispositivos",
           "text": "Ratón, teclado, audífonos y mando por Bluetooth o por receptor USB, con el orden que elijas y una página de detalle."
+        },
+        {
+          "title": "Widgets en la barra",
+          "text": "Clima con pronóstico por horas y días, uso de IA de Claude, ChatGPT y OpenRouter, y un calendario del mes, cada uno abierto desde su icono."
         },
         {
           "title": "Se actualiza sola",
@@ -736,7 +740,14 @@
           "caption": "Actualizaciones firmadas desde las releases de GitHub",
           "title": "Actualizaciones"
         }
-      ]
+      ],
+      "promo": {
+        "src": "/media/limbar/recorrido.mp4",
+        "poster": "/media/limbar/recorrido.webp",
+        "caption": "Recorrido: fondo en movimiento, baterías, clima, uso de IA y calendario, grabado en Windows 11",
+        "vertical": false,
+        "ratio": "5 / 2"
+      }
     },
     {
       "slug": "kecomo",

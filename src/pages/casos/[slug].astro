@@ -70,7 +70,7 @@ const columns = p.architecture
     {
       p.promo && (
         <figure class:list={['promo', { vertical: p.promo.vertical }]}>
-          <video src={p.promo.src} poster={p.promo.poster} controls playsinline preload="metadata" aria-label={p.promo.caption}></video>
+          <video src={p.promo.src} poster={p.promo.poster} style={p.promo.ratio ? `aspect-ratio: ${p.promo.ratio}` : undefined} controls playsinline preload="metadata" aria-label={p.promo.caption}></video>
           <figcaption>
             {p.promo.caption}
             {p.promo.youtube && (

@@ -17,7 +17,7 @@ export type Project = Omit<(typeof cv.projects)[number], 'architecture' | 'media
    */
   thumb?: { src?: string; base?: string; still?: boolean; frame: 'phone' | 'browser'; alt: string; domain?: string; video?: string; wide?: boolean }
   /** Launch video (with sound) shown on the case page: `src` is the .mp4, `poster` its cover, `youtube` the published copy. */
-  promo?: { src: string; poster: string; caption: string; vertical?: boolean; youtube?: string }
+  promo?: { src: string; poster: string; caption: string; vertical?: boolean; youtube?: string; ratio?: string }
   media?: { src: string; caption: string; title?: string; device?: 'phone' | 'tablet' }[]
   /** Screenshots for the case page, each a base with -claro/-oscuro .webp versions (no recording). */
   shots?: { src: string; caption: string; title?: string }[]
